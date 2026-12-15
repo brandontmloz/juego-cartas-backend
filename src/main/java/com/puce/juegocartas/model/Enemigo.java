@@ -16,6 +16,9 @@ public class Enemigo {
     private int dano;
     private int oroRecompensa; // oro que gana el jugador al vencerlo
     private boolean esJefe;
+
+    @Enumerated(EnumType.STRING)
+    private Zona zona;         // zona donde aparece
     private String imagen;     // nombre del archivo en assets/enemigos, ej: enemigo_slime.png
 
     public Enemigo() {
@@ -53,6 +56,9 @@ public class Enemigo {
 
     public boolean isEsJefe() { return esJefe; }
     public void setEsJefe(boolean esJefe) { this.esJefe = esJefe; }
+
+    public Zona getZona() { return zona; }
+    public void setZona(Zona zona) { this.zona = zona; }
 
     public String getImagen() { return imagen; }
     public void setImagen(String imagen) { this.imagen = imagen; }

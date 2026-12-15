@@ -1,0 +1,4 @@
+# Copia este archivo como "application-local.properties" y pon tus datos.
+# Ese archivo NO se sube a GitHub.
+spring.datasource.username=ceniza_app
+spring.datasource.password=ceniza123

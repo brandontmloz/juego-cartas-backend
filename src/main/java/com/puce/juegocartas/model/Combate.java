@@ -1,5 +1,6 @@
 package com.puce.juegocartas.model;
 
+import com.puce.juegocartas.reglas.ReglasJuego;
 import jakarta.persistence.*;
 
 // Combate entre el jugador y un enemigo
@@ -15,6 +16,12 @@ public class Combate {
     private int bloqueoJugador;
     private int vidaEnemigo; // vida del enemigo en este combate (el Enemigo guarda solo la vida máxima)
     private boolean terminado;
+    private int cartasJugadasTurno; // para saber cuándo suena la Campanada
+
+    // Lo que hará el enemigo en su próximo turno (se muestra al jugador)
+    @Enumerated(EnumType.STRING)
+    private IntencionEnemigo intencionEnemigo;
+    private int valorIntencion;
 
     @ManyToOne
     @JoinColumn(name = "partida_id")
@@ -35,6 +42,19 @@ public class Combate {
         this.turno = 1;
         this.bloqueoJugador = 0;
         this.terminado = false;
+        this.cartasJugadasTurno = 0;
+    }
+
+    // True si la carta que se va a jugar ahora es la Campanada (doble efecto)
+    public boolean tocaCampanada() {
+        return cartasJugadasTurno + 1 == ReglasJuego.CARTA_CAMPANADA;
+    }
+
+    public void nuevoTurno(int energia) {
+        turno++;
+        energiaActual = energia;
+        bloqueoJugador = 0;
+        cartasJugadasTurno = 0;
     }
 
     // Getters y setters
@@ -55,6 +75,15 @@ public class Combate {
 
     public boolean isTerminado() { return terminado; }
     public void setTerminado(boolean terminado) { this.terminado = terminado; }
+
+    public int getCartasJugadasTurno() { return cartasJugadasTurno; }
+    public void setCartasJugadasTurno(int cartasJugadasTurno) { this.cartasJugadasTurno = cartasJugadasTurno; }
+
+    public IntencionEnemigo getIntencionEnemigo() { return intencionEnemigo; }
+    public void setIntencionEnemigo(IntencionEnemigo intencionEnemigo) { this.intencionEnemigo = intencionEnemigo; }
+
+    public int getValorIntencion() { return valorIntencion; }
+    public void setValorIntencion(int valorIntencion) { this.valorIntencion = valorIntencion; }
 
     public Partida getPartida() { return partida; }
     public void setPartida(Partida partida) { this.partida = partida; }
