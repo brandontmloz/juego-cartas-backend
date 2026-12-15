@@ -21,6 +21,10 @@ public class Carta {
     private Rareza rareza;
 
     private int valor;      // daño, bloqueo, etc.
+    private int culpa;      // Culpa que suma al jugarla (cartas de Pecado). Negativa = purifica
+
+    @Enumerated(EnumType.STRING)
+    private Santo santo;    // santo al que pertenece (puede ser null)
     private String imagen;  // nombre del archivo en assets/cartas, ej: carta_golpe.png
 
     public Carta() {
@@ -58,6 +62,12 @@ public class Carta {
 
     public int getValor() { return valor; }
     public void setValor(int valor) { this.valor = valor; }
+
+    public int getCulpa() { return culpa; }
+    public void setCulpa(int culpa) { this.culpa = culpa; }
+
+    public Santo getSanto() { return santo; }
+    public void setSanto(Santo santo) { this.santo = santo; }
 
     public String getImagen() { return imagen; }
     public void setImagen(String imagen) { this.imagen = imagen; }

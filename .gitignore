@@ -2,3 +2,6 @@ target/
 .idea/
 *.iml
 .vscode/
+
+# Contraseñas locales de la base de datos
+application-local.properties

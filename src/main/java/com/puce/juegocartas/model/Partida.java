@@ -20,6 +20,15 @@ public class Partida {
 
     private long semilla; // para que cada partida sea distinta
     private LocalDateTime fechaInicio;
+    private int recuerdosGanados; // se suman al Perfil al terminar
+
+    @Enumerated(EnumType.STRING)
+    private Zona zona;
+
+    // Perfil del jugador (lo que se guarda entre partidas)
+    @ManyToOne
+    @JoinColumn(name = "perfil_id")
+    private Perfil perfil;
 
     // Cada partida tiene su propio jugador
     @OneToOne(cascade = CascadeType.ALL)
@@ -47,8 +56,11 @@ public class Partida {
     public Partida() {
     }
 
-    public Partida(Jugador jugador, long semilla) {
+    public Partida(Perfil perfil, Jugador jugador, long semilla) {
+        this.perfil = perfil;
         this.jugador = jugador;
+        this.zona = Zona.CALLES_DE_CENIZA;
+        this.recuerdosGanados = 0;
         this.semilla = semilla;
         this.pisoActual = 0;
         this.estado = EstadoPartida.EN_CURSO;
@@ -84,6 +96,15 @@ public class Partida {
 
     public LocalDateTime getFechaInicio() { return fechaInicio; }
     public void setFechaInicio(LocalDateTime fechaInicio) { this.fechaInicio = fechaInicio; }
+
+    public int getRecuerdosGanados() { return recuerdosGanados; }
+    public void setRecuerdosGanados(int recuerdosGanados) { this.recuerdosGanados = recuerdosGanados; }
+
+    public Zona getZona() { return zona; }
+    public void setZona(Zona zona) { this.zona = zona; }
+
+    public Perfil getPerfil() { return perfil; }
+    public void setPerfil(Perfil perfil) { this.perfil = perfil; }
 
     public Jugador getJugador() { return jugador; }
     public void setJugador(Jugador jugador) { this.jugador = jugador; }

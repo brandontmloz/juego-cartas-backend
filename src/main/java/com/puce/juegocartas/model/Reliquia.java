@@ -2,7 +2,8 @@ package com.puce.juegocartas.model;
 
 import jakarta.persistence.*;
 
-// Objeto pasivo que da ventajas durante la partida
+// Exvoto: objeto pasivo que da ventajas durante la partida.
+// 3 exvotos del mismo santo activan su Milagro.
 @Entity
 public class Reliquia {
 
@@ -13,6 +14,9 @@ public class Reliquia {
     private String nombre;
     private String efecto;   // texto que ve el jugador, ej: "Empiezas cada combate con 5 de bloqueo"
     private int precio;      // costo en oro dentro de la tienda
+    @Enumerated(EnumType.STRING)
+    private Santo santo;
+
     private String imagen;   // nombre del archivo en assets/reliquias, ej: reliquia_amuleto.png
 
     public Reliquia() {
@@ -37,6 +41,9 @@ public class Reliquia {
 
     public int getPrecio() { return precio; }
     public void setPrecio(int precio) { this.precio = precio; }
+
+    public Santo getSanto() { return santo; }
+    public void setSanto(Santo santo) { this.santo = santo; }
 
     public String getImagen() { return imagen; }
     public void setImagen(String imagen) { this.imagen = imagen; }
